@@ -594,6 +594,10 @@ def main() -> None:
             # Use the exact model name provided by the user
             return args.model, args.model
         else:
+            # Prefer MODEL from environment (.env) as the single source of truth
+            env_model = os.getenv('MODEL')
+            if env_model:
+                return env_model, env_model
             # Default based on Azure availability
             azure_endpoint = os.getenv('AZURE_OPENAI_ENDPOINT')
             azure_api_key = os.getenv('AZURE_OPENAI_API_KEY')

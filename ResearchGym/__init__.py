@@ -1,3 +1,0 @@
-"""ResearchGym core package."""
-
-

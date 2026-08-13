@@ -195,7 +195,7 @@ def plan_uv_commands(
         else:
             # Fallback to regular pip install
             cmds.append(
-                f"uv pip install -r {_quote(task_overlay['requirements'])} --python {_quote(venv_python)}"
+                f"uv pip install --index-strategy unsafe-best-match -r {_quote(task_overlay['requirements'])} --python {_quote(venv_python)}"
             )
 
     # Editable install if setup.py provided

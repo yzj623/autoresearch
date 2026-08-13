@@ -26,10 +26,10 @@ REPO_ROOT = PKG_ROOT.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from ResearchGym.environment import AgenticEnv
-from ResearchGym.utils.logging import setup_file_logger
-from ResearchGym.environment.runtime.uv_runner import detect_task_overlay, plan_uv_commands
-from ResearchGym.agents.rg_agent_adapter import RGAgentAdapter, RGAgentConfig
+from environment import AgenticEnv
+from utils.logging import setup_file_logger
+from environment.runtime.uv_runner import detect_task_overlay, plan_uv_commands
+from agents.rg_agent_adapter import RGAgentAdapter, RGAgentConfig
 
 
 def _gen_ids() -> tuple[str, str]:
@@ -1325,7 +1325,7 @@ def main() -> None:
         agent_root = args.basic_agent_root
         if agent_root is None:
             candidates = [
-                PKG_ROOT / "ResearchGym" / "agents" / "RGAgent",
+                PKG_ROOT / "agents" / "RGAgent",
             ]
             agent_root = next((c for c in candidates if (c / "start.py").exists()), None)
             if agent_root is None:
@@ -1847,7 +1847,7 @@ def main() -> None:
             (env.run_dir / "status.json").write_text(json.dumps({"status": "completed", "returncode": rc}, indent=2))
 
     elif args.agent == "openevolve":
-        from ResearchGym.agents.openevolve_adapter import OpenEvolveAdapter, OpenEvolveConfig
+        from agents.openevolve_adapter import OpenEvolveAdapter, OpenEvolveConfig
 
         adapter = OpenEvolveAdapter(env=env, run_group=run_group, run_id=run_id)
         openevolve_root = args.openevolve_root

@@ -30,3 +30,6 @@ val_curve.jsonl
 # Agent runner
 runs/
 .env
+
+# Runner logs
+logs/

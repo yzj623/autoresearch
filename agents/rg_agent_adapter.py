@@ -8,8 +8,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, Dict
 
-from ResearchGym.environment import AgenticEnv, Observation
-from ResearchGym.utils.logging import setup_file_logger
+from environment import AgenticEnv, Observation
+from utils.logging import setup_file_logger
 
 
 @dataclass

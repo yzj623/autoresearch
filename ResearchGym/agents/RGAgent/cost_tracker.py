@@ -147,7 +147,9 @@ class CostTracker:
     ) -> float:
         """Calculate cost for given usage."""
         normalized_model = model
-        billed_output_tokens = output_tokens + reasoning_tokens
+        # DeepSeek's completion_tokens already includes reasoning tokens
+        # (verified against the API); other providers bill them separately.
+        billed_output_tokens = output_tokens if "deepseek" in model else output_tokens + reasoning_tokens
         if "gemini-2.5-pro" in model:
             normalized_model = "google/gemini-2.5-pro"
         elif "gemini-2.5-flash-lite" in model:

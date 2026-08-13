@@ -31,9 +31,9 @@ import torch.nn.functional as F
 _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 _REPO_ROOT = os.path.dirname(_THIS_DIR)
 sys.path.insert(0, os.path.join(_REPO_ROOT, "eval"))
-from prepare import MAX_SEQ_LEN, DATA_DIR, VAL_FILENAME, Tokenizer, get_token_bytes
+from prepare import MAX_SEQ_LEN, DATA_DIR, VAL_FILENAME, Tokenizer, get_token_bytes, CACHE_DIR
 
-FROZEN_DIR = os.path.join(os.path.expanduser("~"), ".cache", "autoresearch", "eval")
+FROZEN_DIR = os.path.join(CACHE_DIR, "eval")
 FREQ_TABLE_PATH = os.path.join(FROZEN_DIR, "freq_table.pt")
 HARD_SET_PATH = os.path.join(FROZEN_DIR, "hard_set.pt")
 TOKEN_CACHE_PATH = os.path.join(FROZEN_DIR, "doc_tokens.pt")

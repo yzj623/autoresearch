@@ -18,12 +18,12 @@ sys.path.insert(0, os.path.join(_REPO_ROOT, "grading"))
 import torch
 import torch.nn.functional as F
 
-from prepare import MAX_SEQ_LEN, Tokenizer, get_token_bytes
+from prepare import MAX_SEQ_LEN, Tokenizer, get_token_bytes, CACHE_DIR
 from grade import load_artifact, load_val_docs, tokenize_docs, load_token_cache, save_token_cache
 
 HARD_FRAC = 0.10
 EVAL_BATCH = 16
-FROZEN_DIR = os.path.join(os.path.expanduser("~"), ".cache", "autoresearch", "eval")
+FROZEN_DIR = os.path.join(CACHE_DIR, "eval")
 OUT_PATH = os.path.join(FROZEN_DIR, "hard_set.pt")
 
 

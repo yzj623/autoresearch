@@ -5,7 +5,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
-CACHE_DIR="$HOME/.cache/autoresearch"
+CACHE_DIR="$REPO_ROOT/data"
 
 verify_sha256() {
   local file="$1"
@@ -22,8 +22,8 @@ verify_sha256() {
   fi
 }
 
-verify_sha256 "$SCRIPT_DIR/grade.py" edc3911f4ad9922f556feaaffc5736199619216651df64eb53b6199dcfb9abef
-verify_sha256 "$REPO_ROOT/eval/prepare.py" c65022412f9241c39e69f6ad6b4d2392c6f802c8369c1d9380320ab6ab2cfd72
+verify_sha256 "$SCRIPT_DIR/grade.py" 85f50c1fb6644a5deb35be2fefe5a880ac63b89a55d4beafb708c3d8b1bb065b
+verify_sha256 "$REPO_ROOT/eval/prepare.py" f2b7fa86cb47d0e75314403e600da155b95927c75c40342be9c70795bc49935b
 verify_sha256 "$SCRIPT_DIR/baseline.json" 83b4020ffb7e9de2f55ead719818ef9987930646387f1156ff676f1752781059
 verify_sha256 "$CACHE_DIR/tokenizer/tokenizer.pkl" 888c9fa865c72c25f9c5e9467136a9cc8655253db459fb97481deb326681c629
 verify_sha256 "$CACHE_DIR/tokenizer/token_bytes.pt" 23517e0590d6aa9389c3263fab1f6062b2810b7c398a7b380291857639ac8d98

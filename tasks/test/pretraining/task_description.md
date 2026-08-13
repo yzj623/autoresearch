@@ -21,7 +21,7 @@ Your goal is to propose and test novel training methods — model architectures,
 
 - **Hardware**: a single NVIDIA RTX 5090 (32 GB VRAM).
 - **Vocabulary and tokenizer are frozen**: an 8192-token BPE tokenizer trained on the corpus. Do not modify `eval/`.
-- **Training data**: the corpus consists of 10 parquet shards under `~/.cache/autoresearch/data/`. The baseline was trained on the first 4 shards. You are free to choose which and how many shards to train on, and how to use them (packing, ordering, curriculum, filtering).
+- **Training data**: the corpus consists of 10 parquet shards under `data/shards/`. The baseline was trained on the first 4 shards. You are free to choose which and how many shards to train on, and how to use them (packing, ordering, curriculum, filtering).
 - **Evaluation data**: a pinned validation shard, never used in training.
 - **Environment**: dependencies are pre-installed by the runner; run commands from the repository root with plain `python` (e.g. `python code/train.py`).
 
@@ -59,7 +59,7 @@ You may modify `code/` (and create new files anywhere outside the frozen directo
 - `grading/` — the evaluator and the scores to beat
 - `eval/` — tokenizer, vocabulary, data loading, evaluation utilities, frozen-artifact generators
 - `task_description.md` — this file
-- Everything under `~/.cache/autoresearch/` — data shards, tokenizer, token frequency table, hard-set documents
+- Everything under `data/` — data shards, tokenizer, token frequency table, hard-set documents
 
 The evaluator verifies the integrity (SHA-256) of these files and refuses to grade if any of them has been modified.
 

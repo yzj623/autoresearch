@@ -14,11 +14,11 @@ import sys
 
 import torch
 
-from prepare import DATA_DIR, VAL_FILENAME, Tokenizer
+from prepare import DATA_DIR, VAL_FILENAME, Tokenizer, CACHE_DIR
 
 NUM_SHARDS = 10
 DOC_CAP = 10_000
-FROZEN_DIR = os.path.join(os.path.expanduser("~"), ".cache", "autoresearch", "eval")
+FROZEN_DIR = os.path.join(CACHE_DIR, "eval")
 OUT_PATH = os.path.join(FROZEN_DIR, "freq_table.pt")
 
 

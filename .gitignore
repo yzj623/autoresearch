@@ -33,3 +33,6 @@ runs/
 
 # Runner logs
 logs/
+
+# Task data (large, regenerable via prepare.py)
+tasks/test/pretraining/data/

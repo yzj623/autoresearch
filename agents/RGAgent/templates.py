@@ -6,6 +6,7 @@ ADDITIONAL NOTES
 ------
 ${idea_hint_note}- **Compute**: You have access to a ${type_of_processor} with the appropriate drivers installed.
 - **Total Runtime**: You are expected to work until you have spent ${max_time_in_hours} hours on this task. You may iteratively develop your solution within these constraints, but bear in mind that program runtime also counts towards the time limit. This is a difficult task and we expect a good solution to require using the full time limit.
+- **Workspace boundary**: You must always work inside your designated working directory (${workspace}). Do not access or modify any files outside of it.
 - You have root access in your environment.
 ${web_search_line}- ${literature_line}${hypothesis_line}The results should beat the baselines with a significant margin. Do not use fallbacks, dummy datasets or hardcode any componenet during the development process.
 - You can use git for version control, avoid tracking large artefacts like datasets and model checkpoints. You can maintain a .gitignore for such formats, if required. 

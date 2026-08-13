@@ -54,6 +54,8 @@ The baseline is a vanilla GPT (8 layers, 512 embedding dim, 8 heads, 34.6M param
 
 ## Workspace Rules
 
+You must work only inside your workspace directory (the repository root in your environment, where `code/`, `grading/`, `eval/`, and `data/` live). Do not access or modify any files outside of it.
+
 You may modify `code/` (and create new files anywhere outside the frozen directories). The frozen parts of the repository are:
 
 - `grading/` — the evaluator and the scores to beat

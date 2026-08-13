@@ -95,6 +95,8 @@ class RGAgentAdapter:
                 # Stream per-iteration metadata so interrupted runs can recover usage stats
                 "RG_METADATA_STREAM_PATH": str(self.env.logs_dir / "metadata_stream.jsonl"),
                 "RG_IDEA_HINT": "true" if cfg.idea_hint else "false",
+                # Restrict the agent to the allocated GPU(s)
+                "CUDA_VISIBLE_DEVICES": os.environ.get("RG_GPU_DEVICES", "0"),
             }
         )
         if instructions_file:

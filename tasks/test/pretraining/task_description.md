@@ -19,7 +19,7 @@ Your goal is to propose and test novel training methods — model architectures,
 
 ## Experimental Settings
 
-- **Hardware**: a single NVIDIA RTX 5090 (32 GB VRAM).
+- **Hardware**: a single NVIDIA RTX 5090 (32 GB VRAM) — GPU 0 only. Other GPUs on the machine are not allocated to you and must not be used.
 - **Vocabulary and tokenizer are frozen**: an 8192-token BPE tokenizer trained on the corpus. Do not modify `eval/`.
 - **Training data**: the corpus consists of 10 parquet shards under `data/shards/`. The baseline was trained on the first 4 shards. You are free to choose which and how many shards to train on, and how to use them (packing, ordering, curriculum, filtering).
 - **Evaluation data**: a pinned validation shard, never used in training.

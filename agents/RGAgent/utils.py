@@ -243,6 +243,17 @@ def get_gpu_generation() -> str | None:
     generation = result.stdout.strip().split("\n")
     if not generation:
         return None
+    # Respect CUDA_VISIBLE_DEVICES so the prompt only advertises the GPUs
+    # actually allocated to the agent.
+    visible = os.environ.get("CUDA_VISIBLE_DEVICES", "")
+    if visible:
+        try:
+            idxs = [int(x.strip()) for x in visible.split(",") if x.strip() != ""]
+        except ValueError:
+            idxs = []
+        generation = [generation[i] for i in idxs if 0 <= i < len(generation)]
+        if not generation:
+            return None
     return ", ".join([info.strip() for info in generation])
 
 

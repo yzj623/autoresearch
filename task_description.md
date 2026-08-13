@@ -87,4 +87,4 @@ A typical iteration:
 
 Use as much of the available time as possible to refine and optimize your solution. Your goal is to achieve the best possible score, not just to submit your first working solution.
 
-**Submission.** There is no separate submission step: your submission is the final state of the workspace when you stop. Before you finish, make sure `model_artifact/` contains your best model and that your latest grade record reflects its scores.
+**Submission.** Signal completion with the `end_task` tool (or simply let the time limit expire — the effect is the same). There is no separate upload step: your submission is the final state of the workspace when the run stops. Before you finish, make sure `model_artifact/` contains your best model and that your latest grade record reflects its scores.

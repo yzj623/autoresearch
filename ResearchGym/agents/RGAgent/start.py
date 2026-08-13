@@ -153,6 +153,8 @@ idea_hint_note = ""
 if USE_IDEA_HINT:
     idea_hint_note = "- **Provided idea**: You are given a detailed idea that already works. Implement it faithfully and build on it to further improve performance.\n"
 
+search_enabled = USE_EXA_SEARCH or USE_GOOGLE_WEB_SEARCH
+
 additional_notes = additional_notes_template.substitute(
     type_of_processor=type_of_processor,
     max_time_in_hours=MAX_TIME_IN_HOURS,
@@ -160,7 +162,11 @@ additional_notes = additional_notes_template.substitute(
     workspace_base=WORKSPACE_BASE,
     async_note=async_note,
     idea_hint_note=idea_hint_note,
-    literature_line="- Before finalizing your idea, you should perform a literature survey using the web search tool.\n" if not USE_IDEA_HINT else "",
+    web_search_line=(
+        "- You can use the web search tool to search for finding relevant information on the web such as research papers, blogs, software documentations etc. You can also use the semantic scholar APIs to search for papers. You are encouraged to seek inspirations and learn about relevant research on the concerned topic.\n"
+        if search_enabled else ""
+    ),
+    literature_line="- Before finalizing your idea, you should perform a literature survey using the web search tool.\n" if (not USE_IDEA_HINT and search_enabled) else "",
     hypothesis_line="- This is a real research task, the proposed hypotheses should be novel, sound and feasible. You should spell out the details of the method you plan to implement, along with the motivation on why you think it will work.\n" if not USE_IDEA_HINT else "",
     multiple_hypotheses_line="- You can propose multiple hypotheses, run experiments and evaluate them using `grade.py`.\n" if not USE_IDEA_HINT else "",
 )

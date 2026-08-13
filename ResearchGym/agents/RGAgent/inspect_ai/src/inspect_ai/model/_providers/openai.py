@@ -402,7 +402,18 @@ class OpenAIAsyncHttpxClient(httpx.AsyncClient):
     def __init__(self, **kwargs: Any) -> None:
         # This is based on the openai DefaultAsyncHttpxClient:
         # https://github.com/openai/openai-python/commit/347363ed67a6a1611346427bb9ebe4becce53f7e
-        kwargs.setdefault("timeout", DEFAULT_TIMEOUT)
+        # openai>=3.0 exports its own openai.Timeout class, which httpx treats
+        # as a scalar and propagates down to httpcore/anyio (fail_after + Timeout
+        # -> TypeError). Normalize it to a real httpx.Timeout here.
+        _timeout = DEFAULT_TIMEOUT
+        if not isinstance(_timeout, httpx.Timeout) and hasattr(_timeout, "connect"):
+            _timeout = httpx.Timeout(
+                _timeout.connect,
+                read=getattr(_timeout, "read", 600.0),
+                write=getattr(_timeout, "write", 600.0),
+                pool=getattr(_timeout, "pool", 600.0),
+            )
+        kwargs.setdefault("timeout", _timeout)
         kwargs.setdefault("limits", DEFAULT_CONNECTION_LIMITS)
         kwargs.setdefault("follow_redirects", True)
 

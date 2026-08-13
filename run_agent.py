@@ -1321,7 +1321,7 @@ def main() -> None:
         agent_root = args.basic_agent_root
         if agent_root is None:
             candidates = [
-                PKG_ROOT / "agents" / "RGAgent",
+                PKG_ROOT / "ResearchGym" / "agents" / "RGAgent",
             ]
             agent_root = next((c for c in candidates if (c / "start.py").exists()), None)
             if agent_root is None:

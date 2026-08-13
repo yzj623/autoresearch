@@ -21,3 +21,12 @@ dev/
 
 # Results file
 results.tsv
+
+# Evaluation artifacts
+model_artifact/
+grades/
+val_curve.jsonl
+
+# Agent runner
+runs/
+.env

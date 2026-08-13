@@ -46,7 +46,12 @@ class RGAgentAdapter:
             task_dir,
             input_dir,
             dirs_exist_ok=True,
-            ignore=shutil.ignore_patterns(".git", ".env", "__pycache__", "requirements.txt", "install.sh", "idea_hint.txt"),
+            ignore=shutil.ignore_patterns(
+                ".git", ".env", "__pycache__", "requirements.txt", "install.sh", "idea_hint.txt",
+                # Non-task content that must not reach the agent workspace:
+                ".venv", "model_artifact", "runs", "grades", "val_curve.jsonl",
+                "ResearchGym", "run_agent.py", ".env.example",
+            ),
         )
 
     def build_command(self, agent_root: Path, cfg: RGAgentConfig) -> list[str]:

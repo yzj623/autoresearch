@@ -67,6 +67,12 @@ _MODEL_PRICES = {
         "output": 0.40,  # $0.40 per 1M tokens
         "cached_input": 0.025,  # $0.025 per 1M tokens
     },
+    # DeepSeek V4 Flash pricing (per 1M tokens)
+    "deepseek-v4-flash": {
+        "input": 0.14,          # $0.14 per 1M tokens (cache miss)
+        "cached_input": 0.0028, # $0.0028 per 1M tokens (cache hit)
+        "output": 0.28,         # $0.28 per 1M tokens
+    },
     # Gemini 3.0 Pro (preview) pricing (tiered)
     "google/gemini-3-pro-preview": {
         "input_low": 2.00,     # $2.00 per 1M tokens (≤200k)
@@ -99,6 +105,8 @@ def _calculate_request_cost(
         normalized_model = "google/gemini-2.5-flash-lite"
     elif "gemini-3" in model and "pro" in model:
         normalized_model = "google/gemini-3-pro-preview"
+    elif "deepseek-v4-flash" in model:
+        normalized_model = "deepseek-v4-flash"
     
     if normalized_model not in _MODEL_PRICES:
         logger.warning(f"No pricing information for model: {model} (normalized: {normalized_model})")
@@ -108,7 +116,9 @@ def _calculate_request_cost(
     cost = 0.0
     
     # Combine output + reasoning for billing (reasoning is part of generated tokens)
-    billed_output_tokens = output_tokens + reasoning_tokens
+    # DeepSeek's completion_tokens already include reasoning tokens; other
+    # providers bill them separately.
+    billed_output_tokens = output_tokens if "deepseek" in model else output_tokens + reasoning_tokens
 
     # Handle tiered pricing for Gemini 2.5 Pro and Gemini 3 Pro Preview
     if normalized_model in ("google/gemini-2.5-pro", "google/gemini-3-pro-preview"):
